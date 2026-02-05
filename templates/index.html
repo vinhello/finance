@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    CS50 Finance
+{% endblock %}
+
+{% block main %}
+    <h1>Your stock holdings</h1>
+    <table>
+        <tr>
+            <th>Stock name</th>
+            <th>Number of shares</th>
+            <th>Current price</th>
+            <th>Total value</th>
+        </tr>
+        {% for row in portfolio %}
+        <tr>
+            <td>{{ row.stock.upper() }}</td>
+            <td>{{ row.shares_owned }}</td>
+            <td>{{ (price_dict[row["stock"]]["price"])|usd }}</td>
+            <td>{{ (row.shares_owned*price_dict[row["stock"]]["price"])|usd }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <table>
+        <tr>
+            <th>Cash balance</th>
+            <th>Grand total</th>
+        </tr>
+        <tr>
+            <td>{{ cash|usd }}</td>
+            <td>{{ grand_total|usd }}</td>
+        </tr>
+    </table>
+{% endblock %}

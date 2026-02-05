@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <h1>Transaction History</h1>
+    <table>
+        <tr>
+            <th>Stock name</th>
+            <th>Shares</th>
+            <th>Price</th>
+            <th>Type</th>
+            <th>Total</th>
+            <th>Date/Time</th>
+        </tr>
+        {% for row in history %}
+            <tr>
+                <td>{{ row.stock.upper() }}</td>
+                <td>{{ row.shares }}</td>
+                <td>{{ (row.price|float)|usd }}</td>
+                <td>{{ row.type }}</td>
+                <td>{{ (row.total_cost|float)|usd }}</td>
+                <td>{{ row.created_at }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

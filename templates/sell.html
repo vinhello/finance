@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <h1>Sell a stock</h1>
+    <form action="/sell" method="post">
+        <select class="mb-3" autofocus name="symbol">
+            <option disable>Select a stock</option>
+            {% for row in portfolio %}
+                <option value="{{ row["stock"] }}">{{ row["stock"].upper() }}</option>
+            {% endfor %}
+        </select>
+        <div class="mb-3">
+            <input autocomplete="off" class="form-control mx-auto w-auto" name="shares" placeholder="Number of shares" type="text">
+        </div>
+        <button class="btn btn-primary" type="submit">Sell</button>
+    </form>
+{% endblock %}
